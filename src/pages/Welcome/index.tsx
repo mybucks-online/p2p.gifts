@@ -326,14 +326,9 @@ const FooterLayout = styled(Width)`
   }
 `;
 
-const FooterCredit = styled.p`
+const FooterLicense = styled.p`
   grid-area: credit;
   font-size: ${({ theme }) => theme.fontSize.xs};
-
-  a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
 `;
 
 const FooterSocial = styled.div`
@@ -503,9 +498,13 @@ const Welcome = () => {
             <SectionIntro>
               <h2>Send a funded wallet as a gift</h2>
               <p>
-                You can surprise someone without asking for their wallet
-                address. The gift card’s QR code gives them full access to the
-                funds.
+                Send crypto as a gift without asking for a wallet address. The
+                recipient scans the card’s QR code to access the funds in a
+                one-time{" "}
+                <a href={POWERED_BY.url} target="_blank" rel="noopener noreferrer">
+                  {POWERED_BY.label}
+                </a>{" "}
+                wallet.
               </p>
             </SectionIntro>
           </Section>
@@ -564,7 +563,7 @@ const Welcome = () => {
         <Section>
           <Callout>
             <h2>Make your first crypto gift card</h2>
-            <p>Free to use and open source.</p>
+            <p>Free. No wallet connection required.</p>
             <Actions>
               {createAction}
               <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">
@@ -581,12 +580,7 @@ const Welcome = () => {
             <img src={SITE_LOGO_MARK} width="32" height="32" alt="" />
             {SITE_NAME}
           </Brand>
-          <FooterCredit>
-            Powered by{" "}
-            <a href={POWERED_BY.url} target="_blank" rel="noopener noreferrer">
-              {POWERED_BY.label}
-            </a>
-          </FooterCredit>
+          <FooterLicense>© 2026 p2p.gifts · MIT License</FooterLicense>
           <Links aria-label="Documentation and legal">
             {[HOW_IT_WORKS, ...LEGAL_LINKS].map(({ href, label }) => (
               <a
