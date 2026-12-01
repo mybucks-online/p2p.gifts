@@ -326,14 +326,9 @@ const FooterLayout = styled(Width)`
   }
 `;
 
-const FooterCredit = styled.p`
+const FooterLicense = styled.p`
   grid-area: credit;
   font-size: ${({ theme }) => theme.fontSize.xs};
-
-  a {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
 `;
 
 const FooterSocial = styled.div`
@@ -507,6 +502,14 @@ const Welcome = () => {
                 address. The gift card’s QR code gives them full access to the
                 funds.
               </p>
+              <p>
+                p2p.gifts uses the{" "}
+                <a href={POWERED_BY.url} target="_blank" rel="noopener noreferrer">
+                  {POWERED_BY.label}
+                </a>{" "}
+                wallet framework to create a seedless, disposable wallet for
+                each crypto gift card.
+              </p>
             </SectionIntro>
           </Section>
         </Band>
@@ -564,7 +567,7 @@ const Welcome = () => {
         <Section>
           <Callout>
             <h2>Make your first crypto gift card</h2>
-            <p>Free to use and open source.</p>
+            <p>Free. No wallet connection required.</p>
             <Actions>
               {createAction}
               <a href={repositoryUrl} target="_blank" rel="noopener noreferrer">
@@ -581,12 +584,7 @@ const Welcome = () => {
             <img src={SITE_LOGO_MARK} width="32" height="32" alt="" />
             {SITE_NAME}
           </Brand>
-          <FooterCredit>
-            Powered by{" "}
-            <a href={POWERED_BY.url} target="_blank" rel="noopener noreferrer">
-              {POWERED_BY.label}
-            </a>
-          </FooterCredit>
+          <FooterLicense>© 2026 p2p.gifts · MIT License</FooterLicense>
           <Links aria-label="Documentation and legal">
             {[HOW_IT_WORKS, ...LEGAL_LINKS].map(({ href, label }) => (
               <a
