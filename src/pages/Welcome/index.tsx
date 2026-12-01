@@ -498,17 +498,13 @@ const Welcome = () => {
             <SectionIntro>
               <h2>Send a funded wallet as a gift</h2>
               <p>
-                You can surprise someone without asking for their wallet
-                address. The gift card’s QR code gives them full access to the
-                funds.
-              </p>
-              <p>
-                p2p.gifts uses the{" "}
+                Send crypto as a gift without asking for a wallet address. The
+                recipient scans the card’s QR code to access the funds in a
+                one-time{" "}
                 <a href={POWERED_BY.url} target="_blank" rel="noopener noreferrer">
                   {POWERED_BY.label}
                 </a>{" "}
-                wallet framework to create a seedless, disposable wallet for
-                each crypto gift card.
+                wallet.
               </p>
             </SectionIntro>
           </Section>
