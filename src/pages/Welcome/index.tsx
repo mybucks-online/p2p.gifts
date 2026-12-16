@@ -299,11 +299,14 @@ const Footer = styled.footer`
 
 const Disclaimer = styled(Width)`
   display: grid;
+  grid-template-columns: minmax(0, 32rem);
+  justify-content: end;
+  text-align: left;
   gap: 0.25rem;
   font-size: ${({ theme }) => theme.fontSize.xs};
   color: ${({ theme }) => theme.colors.textMuted};
   line-height: 1.6;
-  padding-bottom: 2rem;
+  padding-top: 3.5rem;
 
   strong {
     font-weight: ${({ theme }) => theme.weights.bold};
@@ -605,15 +608,6 @@ const Welcome = () => {
         </Section>
       </main>
 
-      <Disclaimer as="aside" aria-label="Disclaimers">
-        <strong>Disclaimers:</strong>
-        <ul>
-          {disclaimers.map((text) => (
-            <li key={text}>{text}</li>
-          ))}
-        </ul>
-      </Disclaimer>
-
       <Footer>
         <FooterLayout>
           <Brand href="#welcome">
@@ -637,6 +631,14 @@ const Welcome = () => {
             <WelcomeSocialBar />
           </FooterSocial>
         </FooterLayout>
+        <Disclaimer as="aside" aria-label="Disclaimers">
+          <strong>Disclaimers:</strong>
+          <ul>
+            {disclaimers.map((text) => (
+              <li key={text}>{text}</li>
+            ))}
+          </ul>
+        </Disclaimer>
       </Footer>
     </Screen>
   );
