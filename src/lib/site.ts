@@ -18,7 +18,7 @@ export const POWERED_BY = Object.freeze({
 export const DOCS_ORIGIN = "https://docs.mybucks.online";
 
 export const HOW_IT_WORKS = Object.freeze({
-  label: "How it works",
+  label: "Docs",
   href: `${DOCS_ORIGIN}/p2p.gifts/how-it-works`,
 });
 

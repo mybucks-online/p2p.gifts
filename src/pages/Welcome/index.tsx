@@ -297,6 +297,30 @@ const Footer = styled.footer`
   border-top: 1px solid ${({ theme }) => theme.colors.border};
 `;
 
+const Disclaimer = styled(Width)`
+  display: grid;
+  gap: 0.25rem;
+  font-size: ${({ theme }) => theme.fontSize.xs};
+  color: ${({ theme }) => theme.colors.textMuted};
+  line-height: 1.6;
+  padding-bottom: 2rem;
+
+  strong {
+    font-weight: ${({ theme }) => theme.weights.bold};
+  }
+
+  ul {
+    display: grid;
+    gap: 0.25rem;
+    margin: 0;
+    padding-left: 1.25em;
+  }
+
+  li {
+    list-style: disc outside;
+  }
+`;
+
 const FooterLayout = styled(Width)`
   display: grid;
   gap: 1rem;
@@ -399,6 +423,13 @@ const galleryPreviews = ACTIVE_CARD_TEMPLATES.flatMap(({ id, name }) => {
 })
   .reverse()
   .concat(customGiftPreview);
+
+const disclaimers = [
+  "p2p.gifts is made for micro gifting, so keep amounts small.",
+  "Anyone with the card can access the funds, so share it only with the recipient.",
+  "We don't store gift cards. If one is lost, its funds are lost too.",
+  "Use a trusted device, free of suspicious extensions. Avoid public computers.",
+];
 
 const repositoryUrl = "https://github.com/mybucks-online/p2p.gifts";
 
@@ -573,6 +604,15 @@ const Welcome = () => {
           </Callout>
         </Section>
       </main>
+
+      <Disclaimer as="aside" aria-label="Disclaimers">
+        <strong>Disclaimers:</strong>
+        <ul>
+          {disclaimers.map((text) => (
+            <li key={text}>{text}</li>
+          ))}
+        </ul>
+      </Disclaimer>
 
       <Footer>
         <FooterLayout>
