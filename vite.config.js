@@ -12,6 +12,13 @@ const __dirname = path.dirname(__filename);
 export default defineConfig({
   build: {
     assetsInlineLimit: 0,
+    rollupOptions: {
+      // "/" is the static landing page; "/create/" is the React wizard.
+      input: {
+        main: path.resolve(__dirname, "index.html"),
+        create: path.resolve(__dirname, "create/index.html"),
+      },
+    },
   },
   plugins: [
     react(),
@@ -84,6 +91,9 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
         maximumFileSizeToCacheInBytes: 3 * 1024 * 1024,
+        // Two real pages: serve each from its own precached HTML instead of
+        // falling every navigation back to index.html (the landing page).
+        navigateFallback: null,
       },
       // Set VITE_PWA_DEV=true to register SW + manifest locally (see package.json "dev:pwa")
       devOptions: {

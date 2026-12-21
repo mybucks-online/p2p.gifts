@@ -9,7 +9,6 @@ import {
   WIZARD_STEP,
   type WizardStep,
 } from "@p2p-gifts/contexts/Store";
-import Welcome from "@p2p-gifts/pages/Welcome";
 import media from "@p2p-gifts/styles/media";
 
 import "react-toastify/dist/ReactToastify.css";
@@ -32,15 +31,6 @@ const AppWrapper = styled.div`
   flex: 1;
   min-height: 0;
   width: 100%;
-`;
-
-const WelcomeScroll = styled.div`
-  flex: 1 1 0;
-  min-height: 0;
-  width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 `;
 
 const MainScroll = styled.div`
@@ -103,21 +93,15 @@ function App() {
 
   return (
     <AppWrapper>
-      {activeStep !== WIZARD_STEP.WELCOME ? <ThemeToggleButton fixed /> : null}
+      <ThemeToggleButton fixed />
       <AppShell>
-        {activeStep === WIZARD_STEP.WELCOME ? (
-          <WelcomeScroll>
-            <Welcome />
-          </WelcomeScroll>
-        ) : (
-          <MainScroll>
-            <Main>
-              <Suspense fallback={null}>
-                <Content activeStep={activeStep} />
-              </Suspense>
-            </Main>
-          </MainScroll>
-        )}
+        <MainScroll>
+          <Main>
+            <Suspense fallback={null}>
+              <Content activeStep={activeStep} />
+            </Suspense>
+          </Main>
+        </MainScroll>
       </AppShell>
 
       <ToastContainer

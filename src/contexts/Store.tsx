@@ -14,9 +14,8 @@ import useGiftingLink from "./store/useGiftingLink";
 import useTheme, { type Theme } from "./store/useTheme";
 import useWalletAccount from "./store/useWalletAccount";
 
-/** Wizard steps (creator flow) */
+/** Wizard steps (creator flow). The landing page is static HTML (index.html). */
 export const WIZARD_STEP = Object.freeze({
-  WELCOME: "welcome",
   CREATE_WALLET: "createWallet",
   GENERATE: "generate",
   FUND: "fund",
@@ -25,7 +24,7 @@ export const WIZARD_STEP = Object.freeze({
 
 export type WizardStep = (typeof WIZARD_STEP)[keyof typeof WIZARD_STEP];
 
-export const INITIAL_WIZARD_STEP: WizardStep = WIZARD_STEP.WELCOME;
+export const INITIAL_WIZARD_STEP: WizardStep = WIZARD_STEP.CREATE_WALLET;
 
 /** Creator wizard steps shown in UI (create → fund → gift card) */
 export const WIZARD_STEP_COUNT = 3;
