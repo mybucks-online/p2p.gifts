@@ -6,7 +6,7 @@ import {
   useState,
 } from "react";
 
-import EvmAccount from "@p2p-gifts/lib/account/evm";
+import type EvmAccount from "@p2p-gifts/lib/account/evm";
 import { DEFAULT_CHAIN_ID, DEFAULT_NETWORK } from "@p2p-gifts/lib/conf";
 
 import useCredentials from "./store/useCredentials";

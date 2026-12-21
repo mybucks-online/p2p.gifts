@@ -4,12 +4,14 @@ import styled, { ThemeProvider } from "styled-components";
 import { registerSW } from "virtual:pwa-register";
 
 import StoreProvider, { StoreContext } from "@p2p-gifts/contexts/Store";
+import { loadInterFont } from "@p2p-gifts/lib/webFonts";
 import GlobalStyle from "@p2p-gifts/styles/global";
 import themes from "@p2p-gifts/styles/themes";
 
 import App from "./App";
 
 registerSW({ immediate: true });
+loadInterFont();
 
 /** Fills `#root` flex so `App` can use `flex: 1` down to the footer. */
 const RootFill = styled.div`

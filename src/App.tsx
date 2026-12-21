@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { lazy, Suspense, useContext } from "react";
 import { ToastContainer } from "react-toastify";
 import styled from "styled-components";
 
@@ -9,13 +9,17 @@ import {
   WIZARD_STEP,
   type WizardStep,
 } from "@p2p-gifts/contexts/Store";
-import CreateWallet from "@p2p-gifts/pages/CreateWallet";
-import Fund from "@p2p-gifts/pages/Fund";
-import GenerateGiftCard from "@p2p-gifts/pages/GenerateGiftCard";
 import Welcome from "@p2p-gifts/pages/Welcome";
 import media from "@p2p-gifts/styles/media";
 
 import "react-toastify/dist/ReactToastify.css";
+
+// Wizard steps load on demand so the landing page doesn't pay for them.
+const CreateWallet = lazy(() => import("@p2p-gifts/pages/CreateWallet"));
+const Fund = lazy(() => import("@p2p-gifts/pages/Fund"));
+const GenerateGiftCard = lazy(
+  () => import("@p2p-gifts/pages/GenerateGiftCard"),
+);
 
 const CommitHash = styled.span`
   display: none;
@@ -108,7 +112,9 @@ function App() {
         ) : (
           <MainScroll>
             <Main>
-              <Content activeStep={activeStep} />
+              <Suspense fallback={null}>
+                <Content activeStep={activeStep} />
+              </Suspense>
             </Main>
           </MainScroll>
         )}
