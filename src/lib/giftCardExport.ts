@@ -7,6 +7,7 @@ import {
 } from "@p2p-gifts/components/GiftCardPreview/constants";
 import { injectPngMetadata } from "@p2p-gifts/lib/pngMetadata";
 import { SITE_NAME, SITE_URL } from "@p2p-gifts/lib/site";
+import { loadGiftCardFonts } from "@p2p-gifts/lib/webFonts";
 
 const EXPORT_PIXEL_RATIO = 2;
 const INTER_FONT_FAMILY = "Inter";
@@ -100,6 +101,7 @@ async function waitForFonts(cardElement: HTMLElement): Promise<void> {
   const fontFamily = cardStyle.fontFamily || INTER_FONT_FAMILY;
   const fontSize = cardStyle.fontSize || `${rootFontSize}px`;
 
+  await loadGiftCardFonts();
   await document.fonts.ready;
   await Promise.allSettled([
     document.fonts.load(`400 ${fontSize} ${fontFamily}`),

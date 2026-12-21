@@ -44,6 +44,7 @@ import {
   waitForQrCanvasPaint,
 } from "@p2p-gifts/lib/giftCardExport";
 import { CLAIM_APP_ORIGIN } from "@p2p-gifts/lib/site";
+import { loadGiftCardFonts } from "@p2p-gifts/lib/webFonts";
 import { sizes as breakpoints } from "@p2p-gifts/styles/media";
 
 const QR_DOMAIN = CLAIM_APP_ORIGIN.replace(/^https?:\/\//, "");
@@ -331,6 +332,10 @@ const GenerateGiftCard = () => {
     qrColor === "auto" ? getCardTemplateQrColor(activeTemplate) : qrColor;
   const cardTextColor =
     textColor === "auto" ? getCardTemplateTextColor(activeTemplate) : textColor;
+
+  useEffect(() => {
+    loadGiftCardFonts();
+  }, []);
 
   useEffect(() => {
     if (giftingLink) {

@@ -167,8 +167,11 @@ const Fund = () => {
     updateNetwork,
     setActiveStep,
   } = useContext(StoreContext);
-  // Only rendered once CreateWallet has set up the wallet — account is never null here.
-  const account = rawAccount!;
+  // The wallet libraries load asynchronously after CreateWallet; wait for the account.
+  if (!rawAccount) {
+    return null;
+  }
+  const account = rawAccount;
 
   const copyAddress = () => {
     copy(account.address);

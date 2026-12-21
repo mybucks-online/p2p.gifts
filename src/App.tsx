@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { lazy, Suspense, useContext } from "react";
 import { ToastContainer } from "react-toastify";
 import styled from "styled-components";
 
@@ -9,13 +9,16 @@ import {
   WIZARD_STEP,
   type WizardStep,
 } from "@p2p-gifts/contexts/Store";
-import CreateWallet from "@p2p-gifts/pages/CreateWallet";
-import Fund from "@p2p-gifts/pages/Fund";
-import GenerateGiftCard from "@p2p-gifts/pages/GenerateGiftCard";
-import Welcome from "@p2p-gifts/pages/Welcome";
 import media from "@p2p-gifts/styles/media";
 
 import "react-toastify/dist/ReactToastify.css";
+
+// Wizard steps load on demand so the landing page doesn't pay for them.
+const CreateWallet = lazy(() => import("@p2p-gifts/pages/CreateWallet"));
+const Fund = lazy(() => import("@p2p-gifts/pages/Fund"));
+const GenerateGiftCard = lazy(
+  () => import("@p2p-gifts/pages/GenerateGiftCard"),
+);
 
 const CommitHash = styled.span`
   display: none;
@@ -28,15 +31,6 @@ const AppWrapper = styled.div`
   flex: 1;
   min-height: 0;
   width: 100%;
-`;
-
-const WelcomeScroll = styled.div`
-  flex: 1 1 0;
-  min-height: 0;
-  width: 100%;
-  overflow-x: hidden;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
 `;
 
 const MainScroll = styled.div`
@@ -99,19 +93,15 @@ function App() {
 
   return (
     <AppWrapper>
-      {activeStep !== WIZARD_STEP.WELCOME ? <ThemeToggleButton fixed /> : null}
+      <ThemeToggleButton fixed />
       <AppShell>
-        {activeStep === WIZARD_STEP.WELCOME ? (
-          <WelcomeScroll>
-            <Welcome />
-          </WelcomeScroll>
-        ) : (
-          <MainScroll>
-            <Main>
+        <MainScroll>
+          <Main>
+            <Suspense fallback={null}>
               <Content activeStep={activeStep} />
-            </Main>
-          </MainScroll>
-        )}
+            </Suspense>
+          </Main>
+        </MainScroll>
       </AppShell>
 
       <ToastContainer

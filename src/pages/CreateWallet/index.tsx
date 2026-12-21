@@ -28,14 +28,32 @@ import {
 } from "@p2p-gifts/components/Texts";
 import { StoreContext, WIZARD_STEP } from "@p2p-gifts/contexts/Store";
 import { PIN_MIN_LENGTH } from "@p2p-gifts/lib/conf";
-import media from "@p2p-gifts/styles/media";
+import { SITE_LOGO_MARK, SITE_NAME } from "@p2p-gifts/lib/site";
 
-const CreateWalletContainer = styled(Container)`
-  margin-top: 3rem;
+const PageLayout = styled.div`
+  width: 100%;
+  max-width: ${({ theme }) => theme.sizes.cardMaxWidth};
+  margin-inline: auto;
+`;
 
-  ${media.md`
-    margin-top: 2rem;
-  `}
+/** Brand above the card; links back to the landing page. */
+const Brand = styled.a`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: ${({ theme }) => theme.sizes.x2s};
+  width: fit-content;
+  margin: 0 auto ${({ theme }) => theme.sizes.x2l};
+  color: ${({ theme }) => theme.colors.textStrong};
+  font-size: ${({ theme }) => theme.fontSize.x2l};
+  font-weight: ${({ theme }) => theme.weights.bold};
+  white-space: nowrap;
+
+  img {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+  }
 `;
 
 const Header = styled.div`
@@ -220,8 +238,13 @@ const CreateWallet = () => {
   };
 
   return (
-    <>
-      <CreateWalletContainer>
+    <PageLayout>
+      {/* Safe to leave from here: no wallet exists yet, so nothing is lost. */}
+      <Brand href="/">
+        <img src={SITE_LOGO_MARK} width="32" height="32" alt="" />
+        {SITE_NAME}
+      </Brand>
+      <Container>
         <Header>
           <WizardStepTitle step={1}>Secure Your Gift Wallet</WizardStepTitle>
           <WizardStepSummary>
@@ -317,7 +340,7 @@ const CreateWallet = () => {
         >
           Create Wallet
         </Button>
-      </CreateWalletContainer>
+      </Container>
 
       {import.meta.env.VITE_COMMIT_HASH && (
         <CommitHash data-commit={import.meta.env.VITE_COMMIT_HASH} />
@@ -329,7 +352,7 @@ const CreateWallet = () => {
           <Progress value={progress} max="100" />
         </ProgressWrapper>
       </Modal>
-    </>
+    </PageLayout>
   );
 };
 
